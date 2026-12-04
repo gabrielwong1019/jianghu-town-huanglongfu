@@ -1,0 +1,8 @@
+{
+  "name": "jianghutown-classic",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "classic.jianghutown.com", "custom_domain": true}],
+  "assets": {"directory": "../deploy/classic", "not_found_handling": "404-page"}
+}

@@ -77,27 +77,15 @@ def build(region, output, export):
     mapping = {lang: "" if lang==default else LANGS[lang]+"/" for lang in LANGS}
     if output.exists():
         raise SystemExit("Use a new output directory.")
-    player = "https://jianghutown.com/"
+    player = "https://classic.jianghutown.com/"
     if export:
         if output.resolve().is_relative_to(export.resolve()):
             raise SystemExit("Use an output directory outside the current export.")
         if not (export/"index.html").is_file():
             raise SystemExit("Expected the current web export.")
-        if region=="com":
-            shell = (export/"index.html").read_text()
-            if not all(word in shell for word in ("window.gameZipURL", "renpy.js")):
-                raise SystemExit("Expected the original Ren’Py player.")
-            for file in ("game.zip","service-worker.js","renpy.js","renpy-pre.js","renpy.wasm","renpy.data","manifest.json"):
-                if not (export/file).is_file():
-                    raise SystemExit("Incomplete Ren’Py export: " + file)
-        elif "琼ICP备2026014337号-3" not in (export/"index.html").read_text():
+        if region=="cn" and "琼ICP备2026014337号-3" not in (export/"index.html").read_text():
             raise SystemExit("Expected the current mainland landing page.")
         shutil.copytree(export, output)
-        if region=="com":
-            if (output/"early-prototype.html").exists():
-                raise SystemExit("Early prototype filename already in use.")
-            shutil.copy2(export/"index.html",output/"early-prototype.html")
-        player = "https://jianghutown.com/early-prototype.html"
     output.mkdir(parents=True,exist_ok=True)
     for path in (ROOT/"assets").rglob("*"):
         if path.is_file():
